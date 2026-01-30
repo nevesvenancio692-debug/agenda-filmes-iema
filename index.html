@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>IEMA – Agenda & Filmes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --vermelho:#c62828;
+  --azul:#0d47a1;
+  --preto:#0f0f0f;
+  --branco:#ffffff;
+  --verde:#2e7d32;
+}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:linear-gradient(135deg,var(--preto),#1a1a1a);
+  color:var(--branco);
+}
+header{
+  background:linear-gradient(90deg,var(--vermelho),var(--azul));
+  padding:15px;
+  text-align:center;
+}
+header h1{margin:0}
+nav{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+nav button{
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:var(--azul);
+  color:white;
+  cursor:pointer;
+}
+nav button:hover{opacity:.85}
+
+section{
+  display:none;
+  padding:20px;
+  max-width:1000px;
+  margin:auto;
+}
+section.active{display:block}
+
+.card{
+  background:#1f1f1f;
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:15px;
+  box-shadow:0 0 10px rgba(0,0,0,.4);
+}
+.card h3{margin-top:0;color:var(--verde)}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin:5px 0 10px 0;
+  border-radius:8px;
+  border:none;
+}
+button.primary{
+  background:var(--vermelho);
+  color:white;
+  border:none;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+button.green{background:var(--verde)}
+
+.filme{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.filme span{font-size:14px}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>IEMA – Agenda de Filmes</h1>
+  <p>Sistema oficial de eventos, filmes e votações</p>
+</header>
+
+<nav id="menu" style="display:none">
+  <button onclick="mostrar('agenda')">Agenda</button>
+  <button onclick="mostrar('filmes')">Filmes</button>
+  <button onclick="mostrar('votacao')">Votação</button>
+  <button onclick="logout()">Sair</button>
+</nav>
+
+<!-- LOGIN -->
+<section id="login" class="active">
+  <div class="card">
+    <h3>Login / Cadastro</h3>
+    <input id="email" placeholder="E-mail">
+    <input id="senha" type="password" placeholder="Senha">
+    <button class="primary" onclick="login()">Entrar</button>
+    <button class="green" onclick="registrar()">Registrar</button>
+    <button onclick="loginGoogle()">Entrar com Google</button>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="card">
+    <h3>Cadastrar Evento (Gestor)</h3>
+    <input id="eventoTitulo" placeholder="Título do evento">
+    <input id="eventoData" type="date">
+    <input id="eventoHora" type="time">
+    <button class="primary" onclick="addEvento()">Salvar</button>
+  </div>
+  <div id="listaAgenda"></div>
+</section>
+
+<!-- FILMES -->
+<section id="filmes">
+  <div class="card">
+    <h3>Cadastrar Filme (Gestor)</h3>
+    <input id="filmeNome" placeholder="Nome do filme">
+    <button class="primary" onclick="addFilme()">Adicionar</button>
+  </div>
+  <div id="listaFilmes"></div>
+</section>
+
+<!-- VOTAÇÃO -->
+<section id="votacao">
+  <div class="card">
+    <h3>Votação de Filmes</h3>
+    <div id="listaVotacao"></div>
+  </div>
+</section>
+
+<footer>
+  Sistema IEMA © 2026
+</footer>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase, ref, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCnPKT-BYMPUeyNlfrNO5SnB2isF7fBpss",
+  authDomain: "iema-agenda-filmes-104.firebaseapp.com",
+  databaseURL: "https://iema-agenda-filmes-104-default-rtdb.firebaseio.com",
+  projectId: "iema-agenda-filmes-104",
+  storageBucket: "iema-agenda-filmes-104.firebasestorage.app",
+  messagingSenderId: "45797884976",
+  appId: "1:45797884976:web:ad34030fa6268ffc91d9f5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+window.mostrar = id =>{
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+};
+
+auth.onAuthStateChanged(user=>{
+  if(user){
+    document.getElementById("login").style.display="none";
+    document.getElementById("menu").style.display="flex";
+    mostrar("agenda");
+    carregarTudo();
+  }
+});
+
+window.login = ()=>{
+  signInWithEmailAndPassword(auth,email.value,senha.value);
+};
+window.registrar = ()=>{
+  createUserWithEmailAndPassword(auth,email.value,senha.value);
+};
+window.loginGoogle = ()=>{
+  signInWithPopup(auth,new GoogleAuthProvider());
+};
+window.logout = ()=>signOut(auth);
+
+window.addEvento = ()=>{
+  push(ref(db,"agenda"),{
+    titulo:eventoTitulo.value,
+    data:eventoData.value,
+    hora:eventoHora.value
+  });
+};
+
+window.addFilme = ()=>{
+  push(ref(db,"filmes"),{nome:filmeNome.value,votos:0});
+};
+
+function carregarTudo(){
+  onValue(ref(db,"agenda"),snap=>{
+    listaAgenda.innerHTML="";
+    snap.forEach(e=>{
+      let d=e.val();
+      listaAgenda.innerHTML+=`<div class="card"><b>${d.titulo}</b><br>${d.data} ${d.hora}</div>`;
+    });
+  });
+
+  onValue(ref(db,"filmes"),snap=>{
+    listaFilmes.innerHTML="";
+    listaVotacao.innerHTML="";
+    snap.forEach(e=>{
+      let f=e.val();
+      listaFilmes.innerHTML+=`<div class="card">${f.nome}</div>`;
+      listaVotacao.innerHTML+=`
+      <div class="card filme">
+        <span>${f.nome} – ${f.votos} votos</span>
+        <button onclick="votar('${e.key}',${f.votos})">Votar</button>
+      </div>`;
+    });
+  });
+}
+
+window.votar = (id,v)=>{
+  update(ref(db,"filmes/"+id),{votos:v+1});
+};
+</script>
+
+</body>
+</html>
