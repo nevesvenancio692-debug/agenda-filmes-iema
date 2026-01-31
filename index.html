@@ -1,240 +1,769 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>IEMA – Agenda & Filmes</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-:root{
-  --vermelho:#c62828;
-  --azul:#0d47a1;
-  --preto:#0f0f0f;
-  --branco:#ffffff;
-  --verde:#2e7d32;
-}
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{
-  margin:0;
-  background:linear-gradient(135deg,var(--preto),#1a1a1a);
-  color:var(--branco);
-}
-header{
-  background:linear-gradient(90deg,var(--vermelho),var(--azul));
-  padding:15px;
-  text-align:center;
-}
-header h1{margin:0}
-nav{
-  display:flex;
-  gap:10px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-nav button{
-  padding:10px 15px;
-  border:none;
-  border-radius:8px;
-  background:var(--azul);
-  color:white;
-  cursor:pointer;
-}
-nav button:hover{opacity:.85}
-
-section{
-  display:none;
-  padding:20px;
-  max-width:1000px;
-  margin:auto;
-}
-section.active{display:block}
-
-.card{
-  background:#1f1f1f;
-  border-radius:12px;
-  padding:15px;
-  margin-bottom:15px;
-  box-shadow:0 0 10px rgba(0,0,0,.4);
-}
-.card h3{margin-top:0;color:var(--verde)}
-
-input,select,textarea{
-  width:100%;
-  padding:10px;
-  margin:5px 0 10px 0;
-  border-radius:8px;
-  border:none;
-}
-button.primary{
-  background:var(--vermelho);
-  color:white;
-  border:none;
-  padding:10px;
-  border-radius:8px;
-  cursor:pointer;
-}
-button.green{background:var(--verde)}
-
-.filme{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.filme span{font-size:14px}
-footer{
-  text-align:center;
-  padding:20px;
-  color:#aaa;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEMA - TST 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            color: #d32f2f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+        .auth-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        .auth-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1976d2;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #b71c1c;
+        }
+        .btn-secondary {
+            background: #1976d2;
+        }
+        .btn-secondary:hover {
+            background: #1565c0;
+        }
+        .dashboard {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .nav-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 120px;
+        }
+        .nav-btn:hover {
+            background: #388e3c;
+        }
+        .nav-btn.active {
+            background: #2e7d32;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #d32f2f;
+        }
+        .item h3 {
+            margin-bottom: 5px;
+            color: #d32f2f;
+        }
+        .item p {
+            color: #666;
+        }
+        .form-add {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .form-add h3 {
+            margin-bottom: 15px;
+            color: #1976d2;
+        }
+        .vote-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #1976d2;
+        }
+        .vote-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .vote-btn:hover {
+            background: #f57c00;
+        }
+        .file-item {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .file-item a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        .file-item a:hover {
+            text-decoration: underline;
+        }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+        .user-info {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .logout-btn {
+            background: #757575;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .logout-btn:hover {
+            background: #616161;
+        }
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
 </head>
-
 <body>
+    <div class="container">
+        <div class="header">
+            <h1>IEMA - TST 2026</h1>
+            <p>Técnico em Segurança do Trabalho</p>
+        </div>
 
-<header>
-  <h1>IEMA – Agenda de Filmes</h1>
-  <p>Sistema oficial de eventos, filmes e votações</p>
-</header>
+        <div id="auth-section" class="auth-section">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button class="btn" onclick="login()">Entrar</button>
+            <button class="btn btn-secondary" onclick="showRegister()">Cadastrar</button>
+        </div>
 
-<nav id="menu" style="display:none">
-  <button onclick="mostrar('agenda')">Agenda</button>
-  <button onclick="mostrar('filmes')">Filmes</button>
-  <button onclick="mostrar('votacao')">Votação</button>
-  <button onclick="logout()">Sair</button>
-</nav>
+        <div id="register-section" class="auth-section" style="display: none;">
+            <h2>Cadastro</h2>
+            <div class="form-group">
+                <label for="reg-email">E-mail:</label>
+                <input type="email" id="reg-email" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Senha:</label>
+                <input type="password" id="reg-password" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-name">Nome:</label>
+                <input type="text" id="reg-name" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-role">Tipo:</label>
+                <select id="reg-role" onchange="toggleCodeField()">
+                    <option value="participante">Participante</option>
+                    <option value="gestor">Gestor</option>
+                </select>
+            </div>
+            <div class="form-group" id="code-field" style="display: none;">
+                <label for="reg-code">Código de Acesso:</label>
+                <input type="text" id="reg-code" placeholder="Digite IEMA" required>
+            </div>
+            <button class="btn" onclick="register()">Cadastrar</button>
+            <button class="btn btn-secondary" onclick="showLogin()">Voltar ao Login</button>
+        </div>
 
-<!-- LOGIN -->
-<section id="login" class="active">
-  <div class="card">
-    <h3>Login / Cadastro</h3>
-    <input id="email" placeholder="E-mail">
-    <input id="senha" type="password" placeholder="Senha">
-    <button class="primary" onclick="login()">Entrar</button>
-    <button class="green" onclick="registrar()">Registrar</button>
-    <button onclick="loginGoogle()">Entrar com Google</button>
-  </div>
-</section>
+        <div id="dashboard" class="dashboard">
+            <div class="user-info">
+                <p>Olá, <span id="user-name"></span> (<span id="user-role"></span>)</p>
+                <button class="logout-btn" onclick="logout()">Sair</button>
+            </div>
 
-<!-- AGENDA -->
-<section id="agenda">
-  <div class="card">
-    <h3>Cadastrar Evento (Gestor)</h3>
-    <input id="eventoTitulo" placeholder="Título do evento">
-    <input id="eventoData" type="date">
-    <input id="eventoHora" type="time">
-    <button class="primary" onclick="addEvento()">Salvar</button>
-  </div>
-  <div id="listaAgenda"></div>
-</section>
+            <div class="nav">
+                <button class="nav-btn active" onclick="showSection('agenda')">Agenda</button>
+                <button class="nav-btn" onclick="showSection('filmes')">Filmes</button>
+                <button class="nav-btn" onclick="showSection('votacao')">Votação</button>
+                <button class="nav-btn" onclick="showSection('avisos')">Avisos</button>
+                <button class="nav-btn" onclick="showSection('participantes')">Participantes</button>
+                <button class="nav-btn" onclick="showSection('arquivos')">Arquivos</button>
+            </div>
 
-<!-- FILMES -->
-<section id="filmes">
-  <div class="card">
-    <h3>Cadastrar Filme (Gestor)</h3>
-    <input id="filmeNome" placeholder="Nome do filme">
-    <button class="primary" onclick="addFilme()">Adicionar</button>
-  </div>
-  <div id="listaFilmes"></div>
-</section>
+            <div id="agenda" class="section active">
+                <h2>Agenda da Turma</h2>
+                <div id="gestor-agenda" style="display: none;">
+                    <div class="form-add">
+                        <h3>Adicionar Evento</h3>
+                        <div class="form-group">
+                            <label for="event-title">Título:</label>
+                            <input type="text" id="event-title">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-date">Data:</label>
+                            <input type="date" id="event-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-desc">Descrição:</label>
+                            <textarea id="event-desc" rows="3"></textarea>
+                        </div>
+                        <button class="btn" onclick="addEvent()">Adicionar</button>
+                    </div>
+                </div>
+                <div id="agenda-list"></div>
+            </div>
 
-<!-- VOTAÇÃO -->
-<section id="votacao">
-  <div class="card">
-    <h3>Votação de Filmes</h3>
-    <div id="listaVotacao"></div>
-  </div>
-</section>
+            <div id="filmes" class="section">
+                <h2>Filmes Recomendados</h2>
+                <div id="gestor-filmes" style="display: none;">
+                    <div class="form-add">
+                        <h3>Adicionar Filme</h3>
+                        <div class="form-group">
+                            <label for="movie-title">Título:</label>
+                            <input type="text" id="movie-title">
+                        </div>
+                        <div class="form-group">
+                            <label for="movie-desc">Descrição:</label>
+                            <textarea id="movie-desc" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="movie-link">Link (opcional):</label>
+                            <input type="url" id="movie-link">
+                        </div>
+                        <button class="btn" onclick="addMovie()">Adicionar</button>
+                    </div>
+                </div>
+                <div id="filmes-list"></div>
+            </div>
 
-<footer>
-  Sistema IEMA © 2026
-</footer>
+            <div id="votacao" class="section">
+                <h2>Votações</h2>
+                <div id="gestor-votacao" style="display: none;">
+                    <div class="form-add">
+                        <h3>Criar Votação</h3>
+                        <div class="form-group">
+                            <label for="poll-question">Pergunta:</label>
+                            <input type="text" id="poll-question">
+                        </div>
+                        <div class="form-group">
+                            <label for="poll-options">Opções (separadas por vírgula):</label>
+                            <input type="text" id="poll-options" placeholder="Opção 1, Opção 2, Opção 3">
+                        </div>
+                        <button class="btn" onclick="createPoll()">Criar</button>
+                    </div>
+                </div>
+                <div id="votacao-list"></div>
+            </div>
 
-<!-- FIREBASE -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getDatabase, ref, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+            <div id="avisos" class="section">
+                <h2>Avisos e Registros</h2>
+                <div id="gestor-avisos" style="display: none;">
+                    <div class="form-add">
+                        <h3>Adicionar Aviso</h3>
+                        <div class="form-group">
+                            <label for="aviso-title">Título:</label>
+                            <input type="text" id="aviso-title">
+                        </div>
+                        <div class="form-group">
+                            <label for="aviso-content">Conteúdo:</label>
+                            <textarea id="aviso-content" rows="4"></textarea>
+                        </div>
+                        <button class="btn" onclick="addAviso()">Adicionar</button>
+                    </div>
+                </div>
+                <div id="avisos-list"></div>
+            </div>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCnPKT-BYMPUeyNlfrNO5SnB2isF7fBpss",
-  authDomain: "iema-agenda-filmes-104.firebaseapp.com",
-  databaseURL: "https://iema-agenda-filmes-104-default-rtdb.firebaseio.com",
-  projectId: "iema-agenda-filmes-104",
-  storageBucket: "iema-agenda-filmes-104.firebasestorage.app",
-  messagingSenderId: "45797884976",
-  appId: "1:45797884976:web:ad34030fa6268ffc91d9f5"
-};
+            <div id="participantes" class="section">
+                <h2>Lista de Participantes</h2>
+                <div id="participantes-list"></div>
+            </div>
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
+            <div id="arquivos" class="section">
+                <h2>Arquivos Compartilhados</h2>
+                <div id="gestor-arquivos" style="display: none;">
+                    <div class="form-add">
+                        <h3>Upload de Arquivo</h3>
+                        <div class="form-group">
+                            <label for="file-input">Selecionar Arquivo:</label>
+                            <input type="file" id="file-input">
+                        </div>
+                        <button class="btn" onclick="uploadFile()">Enviar</button>
+                    </div>
+                </div>
+                <div id="arquivos-list"></div>
+            </div>
+        </div>
+    </div>
 
-window.mostrar = id =>{
-  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-};
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
+        import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js';
 
-auth.onAuthStateChanged(user=>{
-  if(user){
-    document.getElementById("login").style.display="none";
-    document.getElementById("menu").style.display="flex";
-    mostrar("agenda");
-    carregarTudo();
-  }
-});
+        const firebaseConfig = {
+            apiKey: "AIzaSyD-JMukDKhRQAvSO8EKJCGf74kPOgRhZkA",
+            authDomain: "iema-tst-104.firebaseapp.com",
+            projectId: "iema-tst-104",
+            storageBucket: "iema-tst-104.firebasestorage.app",
+            messagingSenderId: "687591677215",
+            appId: "1:687591677215:web:1cb0e27ff7731303c8642a",
+            measurementId: "G-CY7774KML4"
+        };
 
-window.login = ()=>{
-  signInWithEmailAndPassword(auth,email.value,senha.value);
-};
-window.registrar = ()=>{
-  createUserWithEmailAndPassword(auth,email.value,senha.value);
-};
-window.loginGoogle = ()=>{
-  signInWithPopup(auth,new GoogleAuthProvider());
-};
-window.logout = ()=>signOut(auth);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
 
-window.addEvento = ()=>{
-  push(ref(db,"agenda"),{
-    titulo:eventoTitulo.value,
-    data:eventoData.value,
-    hora:eventoHora.value
-  });
-};
+        let currentUser = null;
+        let userRole = null;
 
-window.addFilme = ()=>{
-  push(ref(db,"filmes"),{nome:filmeNome.value,votos:0});
-};
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                checkUserRole(user.uid);
+            } else {
+                showAuth();
+            }
+        });
 
-function carregarTudo(){
-  onValue(ref(db,"agenda"),snap=>{
-    listaAgenda.innerHTML="";
-    snap.forEach(e=>{
-      let d=e.val();
-      listaAgenda.innerHTML+=`<div class="card"><b>${d.titulo}</b><br>${d.data} ${d.hora}</div>`;
-    });
-  });
+        async function checkUserRole(uid) {
+            const usersRef = collection(db, 'users');
+            const q = query(usersRef);
+            const querySnapshot = await getDocs(q);
+            querySnapshot.forEach((doc) => {
+                if (doc.id === uid) {
+                    userRole = doc.data().role;
+                    document.getElementById('user-name').textContent = doc.data().name;
+                    document.getElementById('user-role').textContent = userRole === 'gestor' ? 'Gestor' : 'Participante';
+                    showDashboard();
+                    loadData();
+                }
+            });
+        }
 
-  onValue(ref(db,"filmes"),snap=>{
-    listaFilmes.innerHTML="";
-    listaVotacao.innerHTML="";
-    snap.forEach(e=>{
-      let f=e.val();
-      listaFilmes.innerHTML+=`<div class="card">${f.nome}</div>`;
-      listaVotacao.innerHTML+=`
-      <div class="card filme">
-        <span>${f.nome} – ${f.votos} votos</span>
-        <button onclick="votar('${e.key}',${f.votos})">Votar</button>
-      </div>`;
-    });
-  });
-}
+        function showAuth() {
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('register-section').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'none';
+        }
 
-window.votar = (id,v)=>{
-  update(ref(db,"filmes/"+id),{votos:v+1});
-};
-</script>
+        function showRegister() {
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('register-section').style.display = 'block';
+        }
 
+        function showLogin() {
+            document.getElementById('register-section').style.display = 'none';
+            document.getElementById('auth-section').style.display = 'block';
+        }
+
+        function showDashboard() {
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('register-section').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            if (userRole === 'gestor') {
+                document.getElementById('gestor-agenda').style.display = 'block';
+                document.getElementById('gestor-filmes').style.display = 'block';
+                document.getElementById('gestor-votacao').style.display = 'block';
+                document.getElementById('gestor-avisos').style.display = 'block';
+                document.getElementById('gestor-arquivos').style.display = 'block';
+            }
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                alert('Erro no login: ' + error.message);
+            }
+        }
+
+        async function register() {
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const name = document.getElementById('reg-name').value;
+            const role = document.getElementById('reg-role').value;
+            const code = document.getElementById('reg-code').value;
+
+            if (role === 'gestor' && code !== 'IEMA') {
+                alert('Código incorreto para gestor!');
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                await addDoc(collection(db, 'users'), {
+                    uid: userCredential.user.uid,
+                    name: name,
+                    email: email,
+                    role: role
+                });
+            } catch (error) {
+                alert('Erro no cadastro: ' + error.message);
+            }
+        }
+
+        function toggleCodeField() {
+            const role = document.getElementById('reg-role').value;
+            document.getElementById('code-field').style.display = role === 'gestor' ? 'block' : 'none';
+        }
+
+        async function logout() {
+            await signOut(auth);
+            showAuth();
+        }
+
+        function loadData() {
+            loadAgenda();
+            loadFilmes();
+            loadVotacao();
+            loadAvisos();
+            loadParticipantes();
+            loadArquivos();
+        }
+
+        function loadAgenda() {
+            const agendaRef = collection(db, 'agenda');
+            const q = query(agendaRef, orderBy('date', 'asc'));
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('agenda-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.innerHTML = `
+                        <h3>${data.title}</h3>
+                        <p><strong>Data:</strong> ${new Date(data.date).toLocaleDateString('pt-BR')}</p>
+                        <p>${data.description}</p>
+                        ${userRole === 'gestor' ? `<button class="delete-btn" onclick="deleteItem('agenda', '${doc.id}')">Excluir</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        async function addEvent() {
+            const title = document.getElementById('event-title').value;
+            const date = document.getElementById('event-date').value;
+            const desc = document.getElementById('event-desc').value;
+            if (title && date && desc) {
+                await addDoc(collection(db, 'agenda'), {
+                    title: title,
+                    date: date,
+                    description: desc,
+                    createdAt: new Date()
+                });
+                document.getElementById('event-title').value = '';
+                document.getElementById('event-date').value = '';
+                document.getElementById('event-desc').value = '';
+            }
+        }
+
+        function loadFilmes() {
+            const filmesRef = collection(db, 'filmes');
+            const q = query(filmesRef, orderBy('createdAt', 'desc'));
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('filmes-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.innerHTML = `
+                        <h3>${data.title}</h3>
+                        <p>${data.description}</p>
+                        ${data.link ? `<p><a href="${data.link}" target="_blank">Assistir</a></p>` : ''}
+                        ${userRole === 'gestor' ? `<button class="delete-btn" onclick="deleteItem('filmes', '${doc.id}')">Excluir</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        async function addMovie() {
+            const title = document.getElementById('movie-title').value;
+            const desc = document.getElementById('movie-desc').value;
+            const link = document.getElementById('movie-link').value;
+            if (title && desc) {
+                await addDoc(collection(db, 'filmes'), {
+                    title: title,
+                    description: desc,
+                    link: link,
+                    createdAt: new Date()
+                });
+                document.getElementById('movie-title').value = '';
+                document.getElementById('movie-desc').value = '';
+                document.getElementById('movie-link').value = '';
+            }
+        }
+
+        function loadVotacao() {
+            const votacaoRef = collection(db, 'votacao');
+            const q = query(votacaoRef, orderBy('createdAt', 'desc'));
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('votacao-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'vote-item';
+                    let optionsHtml = '';
+                    data.options.forEach((option, index) => {
+                        const votes = data.votes ? data.votes[index] || 0 : 0;
+                        optionsHtml += `<button class="vote-btn" onclick="vote('${doc.id}', ${index})">${option} (${votes})</button>`;
+                    });
+                    item.innerHTML = `
+                        <h3>${data.question}</h3>
+                        <div>${optionsHtml}</div>
+                        ${userRole === 'gestor' ? `<button class="delete-btn" onclick="deleteItem('votacao', '${doc.id}')">Excluir</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        async function createPoll() {
+            const question = document.getElementById('poll-question').value;
+            const optionsStr = document.getElementById('poll-options').value;
+            if (question && optionsStr) {
+                const options = optionsStr.split(',').map(opt => opt.trim());
+                await addDoc(collection(db, 'votacao'), {
+                    question: question,
+                    options: options,
+                    votes: new Array(options.length).fill(0),
+                    createdAt: new Date()
+                });
+                document.getElementById('poll-question').value = '';
+                document.getElementById('poll-options').value = '';
+            }
+        }
+
+        async function vote(pollId, optionIndex) {
+            const pollRef = doc(db, 'votacao', pollId);
+            const pollSnap = await getDocs(query(collection(db, 'votacao')));
+            pollSnap.forEach(async (docSnap) => {
+                if (docSnap.id === pollId) {
+                    const data = docSnap.data();
+                    const votes = data.votes || new Array(data.options.length).fill(0);
+                    votes[optionIndex]++;
+                    await updateDoc(pollRef, { votes: votes });
+                }
+            });
+        }
+
+        function loadAvisos() {
+            const avisosRef = collection(db, 'avisos');
+            const q = query(avisosRef, orderBy('createdAt', 'desc'));
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('avisos-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.innerHTML = `
+                        <h3>${data.title}</h3>
+                        <p>${data.content}</p>
+                        <p><small>${new Date(data.createdAt.seconds * 1000).toLocaleDateString('pt-BR')}</small></p>
+                        ${userRole === 'gestor' ? `<button class="delete-btn" onclick="deleteItem('avisos', '${doc.id}')">Excluir</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        async function addAviso() {
+            const title = document.getElementById('aviso-title').value;
+            const content = document.getElementById('aviso-content').value;
+            if (title && content) {
+                await addDoc(collection(db, 'avisos'), {
+                    title: title,
+                    content: content,
+                    createdAt: new Date()
+                });
+                document.getElementById('aviso-title').value = '';
+                document.getElementById('aviso-content').value = '';
+            }
+        }
+
+        function loadParticipantes() {
+            const usersRef = collection(db, 'users');
+            const q = query(usersRef);
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('participantes-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.innerHTML = `
+                        <h3>${data.name}</h3>
+                        <p>${data.email}</p>
+                        <p><strong>Tipo:</strong> ${data.role === 'gestor' ? 'Gestor' : 'Participante'}</p>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        function loadArquivos() {
+            const arquivosRef = collection(db, 'arquivos');
+            const q = query(arquivosRef, orderBy('uploadedAt', 'desc'));
+            onSnapshot(q, (querySnapshot) => {
+                const list = document.getElementById('arquivos-list');
+                list.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <a href="${data.url}" target="_blank">${data.name}</a>
+                        ${userRole === 'gestor' ? `<button class="delete-btn" onclick="deleteItem('arquivos', '${doc.id}')">Excluir</button>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('file-input');
+            const file = fileInput.files[0];
+            if (file) {
+                const storageRef = ref(storage, 'arquivos/' + file.name);
+                try {
+                    const snapshot = await uploadBytes(storageRef, file);
+                    const url = await getDownloadURL(snapshot.ref);
+                    await addDoc(collection(db, 'arquivos'), {
+                        name: file.name,
+                        url: url,
+                        uploadedAt: new Date()
+                    });
+                    fileInput.value = '';
+                } catch (error) {
+                    alert('Erro no upload: ' + error.message);
+                }
+            }
+        }
+
+        async function deleteItem(collectionName, docId) {
+            if (confirm('Tem certeza que deseja excluir este item?')) {
+                await deleteDoc(doc(db, collectionName, docId));
+            }
+        }
+    </script>
 </body>
 </html>
